@@ -1,93 +1,71 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=800,initial-scale=1">
-<title>Family Screen</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@500;700;800&display=swap">
+<title>House Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=Inter:wght@600;800&display=swap">
 <style>
-/* Family feed for the reTerminal E1002 (800x480, Spectra 6 inks only). Children by initial only. */
+/* House board for the reTerminal E1002 (800x480, Spectra 6 inks: black, white, red, yellow, blue, green).
+   Built for children reading from across the kitchen: big bold black text, few colours, no yellow text.
+   Children by initial only: J (black), V (red), G (blue). */
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:800px;height:480px;overflow:hidden;background:#fff;color:#000;font-family:Inter,Arial,sans-serif}
-.wrap{width:800px;height:480px;padding:14px 20px 8px;display:flex;flex-direction:column}
-header{display:grid;grid-template-columns:1fr 300px;align-items:end;padding-bottom:7px;border-bottom:3px solid #000}
-h1{font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;line-height:1}
-.sub{font-size:12.5px;font-weight:500;margin-top:4px}
-.wx{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px;font-weight:500;align-items:center}
-.wx .big{font-size:22px;font-weight:800;grid-row:span 2}
-.wx b{font-weight:800}
-.bars{grid-column:1/3;display:flex;align-items:flex-end;gap:2px;height:22px;border-bottom:1.5px solid #000}
-.bars i{flex:1;background:#00f;display:block}
-.bars i.r{background:#f00}
-.hrs{grid-column:1/3;display:flex;justify-content:space-between;font-size:9.5px;font-weight:700}
-.cols{display:grid;grid-template-columns:1fr 300px;gap:22px;flex:1;padding-top:9px;min-height:0}
-h2{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:700;margin-bottom:3px;display:flex;justify-content:space-between;align-items:baseline}
-h2 span{font-family:Inter;font-size:11px;font-weight:700}
-.ev{display:grid;grid-template-columns:96px 1fr;font-size:14.5px;font-weight:500;padding:3px 0;border-bottom:1px solid #000}
-.ev b{font-weight:800}
-.t{font-weight:800;font-size:14px}
-.who{display:inline-block;min-width:22px;text-align:center;font-size:11px;font-weight:800;color:#fff;padding:1px 4px;margin-right:6px;vertical-align:1px}
-.J{background:#000}.V{background:#f00}.G{background:#00f}.T{background:#0f0;color:#000}.F{background:#fff;color:#000;border:1.5px solid #000;padding:0 3px}.M{background:#ff0;color:#000}
-.up{margin-top:9px}
-.up .row{display:grid;grid-template-columns:62px 52px 1fr;font-size:13px;font-weight:500;padding:2px 0}
-.up .row b{font-weight:800}
-.side section{margin-bottom:9px}
-.chk{font-size:13.5px;font-weight:500;padding:2px 0 2px 20px;position:relative}
-.chk::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border:2px solid #000}
-.chk.hot::before{border-color:#f00}
-.fun{margin-top:auto;border-top:3px solid #000;padding-top:6px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
-.fun .lab{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:#ff0;padding:2px 6px}
-.fun .w{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:700}
-.fun .w em{font-family:Inter;font-style:normal;font-size:13px;font-weight:500}
-.foot{font-size:10px;font-weight:500;margin-top:4px}
-</style></head><style>.day{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:6px 0 1px;color:#000}
-.side h2{margin-top:2px}.chk{font-size:13px;padding:1.5px 0 1.5px 20px}.chk b{font-weight:800}
-.ev .n{font-size:12px;font-weight:500}</style><body><div class="wrap">
+html,body{width:800px;height:480px;overflow:hidden;background:#fff;color:#000;font-family:Inter,Arial,sans-serif;font-weight:600}
+.wrap{width:800px;height:480px;padding:14px 20px 10px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:4px solid #000}
+h1{font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:700;line-height:1}
+.wx{text-align:right;line-height:1.15}
+.wx .tp{font-size:30px;font-weight:800}
+.wx .rn{font-size:17px;font-weight:800}
+.wx .rn.wet{color:#f00}
+.cols{display:grid;grid-template-columns:1.15fr 1fr 0.85fr;gap:20px;flex:1;padding-top:10px;min-height:0}
+h2{font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;border-bottom:3px solid #000;padding-bottom:3px;margin-bottom:6px}
+.row{display:flex;align-items:baseline;font-size:20px;font-weight:600;line-height:1.2;padding:4px 0}
+.row .t{font-weight:800;width:62px;flex:none;font-size:18px}
+.who{display:inline-block;min-width:26px;text-align:center;font-size:15px;font-weight:800;color:#fff;padding:1px 5px;margin-right:6px;border-radius:4px;vertical-align:2px}
+.J{background:#000}.V{background:#f00}.G{background:#00f}.A{background:#fff;color:#000;border:2px solid #000;padding:0 4px}
+.hw{display:flex;align-items:flex-start;font-size:20px;line-height:1.2;padding:5px 0}
+.hw::before{content:"";flex:none;width:20px;height:20px;border:3px solid #000;margin:1px 10px 0 0}
+.hw.due::before{border-color:#f00}
+.hw .d{color:#f00;font-weight:800}
+.pk{font-size:19px;line-height:1.25;padding:3px 0}
+.dinner{margin-top:12px;border:3px solid #000;padding:8px 10px}
+.dinner .lab{font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.dinner .what{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;line-height:1.1;margin-top:2px}
+.quote{border-top:4px solid #000;margin-top:8px;padding-top:7px;display:flex;align-items:center;gap:12px}
+.quote .q{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:21px;font-weight:600;line-height:1.15}
+.quote .en{font-size:13px;font-weight:600;margin-top:2px}
+.quote .heart{flex:none;width:30px;height:28px}
+.foot{font-size:10px;font-weight:600;text-align:right;margin-top:2px}
+</style></head><body><div class="wrap">
 <header>
-  <div><h1>Sunday 29 November</h1><div class="sub">Cubs outing for G, Winter Wonderland together, carols for J</div></div>
-  <div class="wx">
-    <div class="big">10°</div><div><b>Misty, then sunny</b> · high 11°, low 7°</div>
-    <div><b>Dry all day</b> · Tue rain 60% for J's rugby</div>
-    <div class="bars"><i style="height:5%"></i><i style="height:5%"></i><i style="height:5%"></i><i style="height:5%"></i><i style="height:5%"></i><i style="height:5%"></i><i style="height:5%"></i><i style="height:5%"></i><i style="height:5%"></i><i style="height:10%"></i><i style="height:5%"></i><i style="height:5%"></i></div>
-    <div class="hrs"><span>08</span><span>12</span><span>16</span><span>20</span></div>
-  </div>
+  <h1>Monday 30 November</h1>
+  <div class="wx"><div class="tp">Weather</div><div class="rn">updates at 6:45</div></div>
 </header>
 <div class="cols">
   <section>
-    <div class="day">Today · dry</div>
-    <div class="ev"><div class="t">10:30</div><div><span class="who G">G</span>Cubs outing <span class="n">· Mass, then a park hunt</span></div></div>
-    <div class="ev"><div class="t">11:00</div><div><span class="who F">All</span>Lunch out with friends</div></div>
-    <div class="ev"><div class="t">15:00</div><div><span class="who F">All</span>Winter Wonderland <span class="n">· big wheel 16:00</span></div></div>
-    <div class="ev"><div class="t">18:00</div><div><span class="who J">J</span>Advent carol service</div></div>
-    <div class="day">Monday 30 · cloudy</div>
-    <div class="ev"><div class="t">15:30–16:30</div><div><span class="who J">J</span>Extra rugby training</div></div>
-    <div class="ev"><div class="t">15:45–17:15</div><div><span class="who V">V</span><span class="who G">G</span>French club <span class="n">· Mum picks up</span></div></div>
-    <div class="day">Tuesday 1 · rain</div>
-    <div class="ev"><div class="t">15:15–16:30</div><div><span class="who V">V</span><span class="who G">G</span>PE day + musical theatre</div></div>
-    <div class="ev"><div class="t">15:30–16:30</div><div><span class="who J">J</span>Extra rugby <span class="n">· wet!</span></div></div>
-    <div class="ev"><div class="t">Wed 18:30</div><div><span class="who M">Mum</span>Mum &amp; Dad out <span class="n">· sitter till 21:30</span></div></div>
-    <div class="ev"><div class="t">Thu 07:50</div><div><span class="who V">V</span><span class="who G">G</span>Chess club <span class="n">· early start</span></div></div>
+    <h2>Today</h2>
+    <div class="row"><span class="t">After</span><span><span class="who V">V</span><span class="who G">G</span>French club</span></div>
+    <div class="row"><span class="t">5:15</span><span><span class="who V">V</span><span class="who G">G</span>Pick-up</span></div>
+    <div class="row"><span class="t">7:00</span><span><span class="who A">All</span>Showered, pyjamas</span></div>
+    <h2 style="margin-top:12px">Tomorrow</h2>
+    <div class="row"><span class="t">4:30</span><span><span class="who V">V</span><span class="who G">G</span>Jam club, pick-up</span></div>
   </section>
-  <aside class="side">
-    <section>
-      <h2>Pack <span>this week</span></h2>
-      <div class="chk hot"><b>G today:</b> uniform + beret, picnic, big water bottle, the 5 objects</div>
-      <div class="chk"><b>All today:</b> warm layers, hats for the big wheel</div>
-      <div class="chk"><b>J Mon + Tue:</b> rugby kit; waterproof on Tue</div>
-      <div class="chk"><b>V G Tue:</b> wear PE kit; water, snack, trainers</div>
-      <div class="chk"><b>J Wed:</b> RE homework on Isaiah</div>
-    </section>
-    <section>
-      <h2>Grown-ups <span>5</span></h2>
-      <div class="chk hot">Tell cubs leader: early pick-up for G today</div>
-      <div class="chk">Check French club direct debit (Mon)</div>
-      <div class="chk">Book Friday after-school club (Thu)</div>
-      <div class="chk">Teacher payment (Thu)</div>
-      <div class="chk">Sign holiday rental contract</div>
-    </section>
-  </aside>
+  <section>
+    <h2>Homework</h2>
+    <div class="hw due"><span><span class="who V">V</span><span class="who G">G</span>Mathletics <span class="d">due today</span></span></div>
+    <div class="hw due"><span><span class="who G">G</span>Reading record <span class="d">today</span></span></div>
+    <div class="hw"><span><span class="who V">V</span><span class="who G">G</span>Spelling practice</span></div>
+    <div class="hw"><span><span class="who V">V</span><span class="who G">G</span>Read 20 minutes</span></div>
+  </section>
+  <section>
+    <h2>Pack for Tue</h2>
+    <div class="pk"><span class="who V">V</span><span class="who G">G</span>PE kit + snack</div>
+    <div class="dinner"><div class="lab">Dinner</div><div class="what">Chicken and mushrooms</div></div>
+  </section>
 </div>
-<div class="fun">
-  <div class="lab">Mot du jour</div>
-  <div class="w">la grande roue <em>· the big wheel · « De la grande roue, Londres est toute petite ! »</em></div>
+<div class="quote">
+  <svg class="heart" viewBox="0 0 30 28"><path d="M15 26C6 19 2 14 2 8.5A6.5 6.5 0 0 1 15 6a6.5 6.5 0 0 1 13 2.5C28 14 24 19 15 26z" fill="#f00" stroke="#000" stroke-width="2"/></svg>
+  <div><div class="q">« Le suprême bonheur de la vie, c'est la conviction qu'on est aimé. »</div>
+  <div class="en">The greatest happiness in life is knowing that you are loved. · Victor Hugo</div></div>
 </div>
-<div class="foot">Updated 06:50 · Family calendar + school emails</div>
+<div class="foot">Updated Sun 21:58</div>
 </div></body></html>
