@@ -1,15 +1,10 @@
 {
- "updated": "2026-12-01T14:15",
+ "updated": "2026-12-01T14:02",
  "days": [
   {
    "date": "2026-12-02",
    "label": "Wed 2",
    "items": [
-    {
-     "t": "",
-     "w": "School forms due",
-     "k": "due"
-    },
     {
      "t": "08:00",
      "w": "Work on NCOA7 paper",
@@ -151,6 +146,16 @@
     {
      "t": "",
      "w": "Christmas with friends",
+     "k": "home"
+    },
+    {
+     "t": "09:00",
+     "w": "House rugby, also 09:30 match",
+     "k": "alert"
+    },
+    {
+     "t": "09:00",
+     "w": "Tree pickup 09:00–11:00",
      "k": "home"
     },
     {
