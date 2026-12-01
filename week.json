@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T09:45",
+ "updated": "2026-12-01T14:15",
  "days": [
   {
    "date": "2026-12-02",
@@ -11,9 +11,9 @@
      "k": "due"
     },
     {
-     "t": "09:00",
-     "w": "Marking block",
-     "k": "flag"
+     "t": "08:00",
+     "w": "Work on NCOA7 paper",
+     "k": ""
     },
     {
      "t": "12:30",
@@ -22,13 +22,18 @@
     },
     {
      "t": "13:30",
-     "w": "Forms, then ERC read",
+     "w": "Cambridge reference",
      "k": "flag"
     },
     {
      "t": "15:30",
      "w": "Bug Christmas party",
      "k": ""
+    },
+    {
+     "t": "15:30",
+     "w": "Ref block overlaps party",
+     "k": "alert"
     },
     {
      "t": "17:00",
@@ -62,8 +67,8 @@
      "k": ""
     },
     {
-     "t": "10:00",
-     "w": "Lecture 18 (now 10:00)",
+     "t": "11:00",
+     "w": "Lecture 18",
      "k": "flag"
     },
     {
@@ -80,16 +85,6 @@
      "t": "14:40",
      "w": "Appt",
      "k": "home"
-    },
-    {
-     "t": "15:15",
-     "w": "Arthika (agreed Fri, move)",
-     "k": "alert"
-    },
-    {
-     "t": "15:15",
-     "w": "Thesis read block",
-     "k": "flag"
     },
     {
      "t": "19:30",
@@ -123,14 +118,24 @@
      "k": "alert"
     },
     {
+     "t": "11:00",
+     "w": "1:1 meeting",
+     "k": ""
+    },
+    {
      "t": "13:30",
      "w": "Meeting",
      "k": ""
     },
     {
      "t": "16:00",
-     "w": "Home by 16:00",
+     "w": "Read Lister proposal",
      "k": "flag"
+    },
+    {
+     "t": "16:00",
+     "w": "Lister block vs home by 16:00",
+     "k": "alert"
     },
     {
      "t": "18:00",
