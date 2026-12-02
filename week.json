@@ -1,57 +1,6 @@
 {
- "updated": "2026-12-01T16:45",
+ "updated": "2026-12-02T08:35",
  "days": [
-  {
-   "date": "2026-12-02",
-   "label": "Wed 2",
-   "items": [
-    {
-     "t": "08:00",
-     "w": "Work on NCOA7 paper",
-     "k": ""
-    },
-    {
-     "t": "12:30",
-     "w": "School webinar",
-     "k": "home"
-    },
-    {
-     "t": "13:30",
-     "w": "Cambridge reference",
-     "k": "flag"
-    },
-    {
-     "t": "15:30",
-     "w": "Bug Christmas party",
-     "k": ""
-    },
-    {
-     "t": "15:30",
-     "w": "Ref block overlaps party",
-     "k": "alert"
-    },
-    {
-     "t": "17:00",
-     "w": "Immunotalks seminar",
-     "k": ""
-    },
-    {
-     "t": "18:15",
-     "w": "Leave Bug party by 18:15",
-     "k": "alert"
-    },
-    {
-     "t": "18:30",
-     "w": "Christmas party",
-     "k": "home"
-    },
-    {
-     "t": "19:00",
-     "w": "Drinks (maybe)",
-     "k": "home"
-    }
-   ]
-  },
   {
    "date": "2026-12-03",
    "label": "Thu 3",
@@ -201,7 +150,7 @@
     },
     {
      "t": "15:00",
-     "w": "4 family events 15:00–17:30",
+     "w": "3 family events 15:00–17:30",
      "k": "alert"
     },
     {
@@ -212,11 +161,6 @@
     {
      "t": "16:30",
      "w": "Parent-teacher meeting",
-     "k": "home"
-    },
-    {
-     "t": "17:00",
-     "w": "Parents' evening",
      "k": "home"
     },
     {
@@ -241,8 +185,8 @@
      "k": "home"
     },
     {
-     "t": "09:00",
-     "w": "Interview panel, all day",
+     "t": "10:00",
+     "w": "Interview panel to 16:30",
      "k": "flag"
     },
     {
@@ -259,6 +203,42 @@
      "t": "19:30",
      "w": "Evening event",
      "k": "home"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "label": "Wed 9",
+   "items": [
+    {
+     "t": "",
+     "w": "Marseille trip (to Fri 11)",
+     "k": "flag"
+    },
+    {
+     "t": "11:00",
+     "w": "Preeya + VT meeting",
+     "k": ""
+    },
+    {
+     "t": "12:40",
+     "w": "Flight to Marseille 12:40",
+     "k": "flag"
+    },
+    {
+     "t": "12:40",
+     "w": "Flight vs 11:00 and 14:00 mtgs",
+     "k": "alert"
+    },
+    {
+     "t": "14:00",
+     "w": "Mock interview (tentative)",
+     "k": ""
+    },
+    {
+     "t": "14:00",
+     "w": "Teaching session (tentative)",
+     "k": ""
     }
    ]
   }
