@@ -56,12 +56,18 @@ ol li{font-size:15.5px;font-weight:500;line-height:1.3;padding:8px 0 8px 40px;po
 ol li:first-child{border-top:0}
 ol li:before{content:attr(data-n);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:#e0603f;color:#fff;font-size:14px;font-weight:700;text-align:center;line-height:28px}
 .chips span{display:inline-block;background:#eef2fe;color:#2443b5;border-radius:12px;padding:4px 10px;font-size:14px;font-weight:500;margin:0 6px 7px 0}
-.due li{list-style:none;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:3px 0;font-size:15px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.due li{list-style:none;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:5px 0;font-size:15.5px;border-bottom:1px solid #f0e9dd;-webkit-flex-wrap:wrap;flex-wrap:wrap}
 .due .d{width:74px;font-weight:700;font-size:15px;color:#6d655c}
 .due .soon .d{color:#e0603f}
 .due .w{-webkit-flex:1;flex:1}
-.due .in{font-size:12px;color:#9a8f83;margin-left:74px;width:100%}
-.compact .due .in{display:none}
+.due .in{font-size:12px;color:#9a8f83;margin-left:8px;white-space:nowrap}
+
+.due .over .d,.due .over .d em{color:#d2462a;font-weight:800}
+#due li{-webkit-align-items:flex-start;align-items:flex-start;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;font-size:14.5px;line-height:1.3;padding:6px 0}
+#due .d{width:62px;-webkit-flex:none;flex:none;font-size:14.5px}
+#due .d em{display:block;font-style:normal;font-weight:600;font-size:11px;color:#9a8f83}
+#listsc{max-height:228px}
+#lists .chips span{font-size:12.5px;padding:2px 8px;margin:0 4px 5px 0}
 #lists .chips span{font-size:13.5px;padding:3px 9px;margin:0 5px 6px 0}
 .foot{position:absolute;left:30px;right:30px;bottom:12px;font-size:12px;color:#b0a597;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between}
 .done{opacity:.35;text-decoration:line-through}
@@ -136,8 +142,8 @@ ol li.done:before{content:'\2713';background:#3a9a5b}
       <div class="card" style="margin:16px 0 0"><h2><span>Reply today</span><span class="n" id="rn">0</span></h2><div class="chips" id="reply"></div></div>
     </div>
     <div class="col r">
-      <div class="card"><h2><span>Do now</span><span class="hint">tap to tick</span></h2><ol id="donow"></ol></div>
-      <div class="card" style="margin-bottom:0"><h2><span>Due soon</span></h2><ul class="due" id="due"></ul></div>
+      <ol id="donow" style="display:none"></ol>
+      <div class="card" style="margin-bottom:0;-webkit-flex:1;flex:1;overflow:hidden"><h2><span>Deadlines</span><span class="hint">4 weeks</span></h2><ul class="due" id="due"></ul></div>
       <div class="card" id="listsc" style="margin:14px 0 0;-webkit-flex:1;flex:1;overflow:hidden;padding-top:12px;padding-bottom:6px;display:none"><h2><span>Lists</span><span class="hint">from Reminders</span></h2><div id="lists"></div></div>
 
     </div>
@@ -170,9 +176,9 @@ function renderWeek(){var el=$('week');if(!week||!week.days){el.innerHTML='<div 
   for(var i=0;i<week.days.length&&n<7;i++){var d=week.days[i];if(d.date<=today)continue;n++;
     var items=d.items.slice().sort(function(a,b){return (a.t||'00:00')<(b.t||'00:00')?-1:1});
     h+='<div class="wd"><div class="dl">'+esc(d.label)+'</div>';
-    for(var j=0;j<items.length;j++){var it=items[j];h+='<div class="it tap '+(it.k||'')+'" data-k="'+esc(key(d.date+' '+it.t+' '+it.w))+'"><span class="tt">'+esc(it.t||'')+'</span><span class="ww">'+esc(it.w)+'</span></div>'}
+    for(var j=0;j<items.length;j++){var it=items[j];if(it.k=='due')continue;h+='<div class="it tap '+(it.k||'')+'" data-k="'+esc(key(d.date+' '+it.t+' '+it.w))+'"><span class="tt">'+esc(it.t||'')+'</span><span class="ww">'+esc(it.w)+'</span></div>'}
     h+='</div>'}
-  el.innerHTML=h||'<div class="empty">Nothing coming up</div>';renderLists();bindTicks()}
+  el.innerHTML=h||'<div class="empty">Nothing coming up</div>';renderLists();if(data)renderDeadlines();bindTicks()}
 function renderLists(){var L=week&&week.lists,h='',G=[['work','Work',''],['shopping','Shopping','shop'],['family','Family','fam']];
   if(L){for(var i=0;i<G.length;i++){var a=L[G[i][0]]||[];if(!a.length)continue;h+='<div><span class="lst">'+G[i][1]+'</span><div class="chips '+G[i][2]+'">';
     for(var j=0;j<a.length;j++)h+='<span class="tap" data-k="'+esc(key('list '+G[i][0]+' '+a[j]))+'">'+esc(a[j])+'</span>';h+='</div></div>'}}
@@ -197,6 +203,19 @@ function parse(html){
   var ul=d.querySelectorAll('ul li');for(i=0;i<ul.length;i++){var sp=ul[i].querySelector('span');var dd=txt(sp);var rest=txt(ul[i]).slice(dd.length).trim();o.due.push({d:dd,w:rest,soon:/\bsoon\b/.test(ul[i].className)})}
   return o;
 }
+
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function isoLabel(iso){var p=iso.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return DN[d.getDay()]+' '+d.getDate()}
+function isoDays(iso){var p=iso.split('-');var n=new Date();return Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+function renderDeadlines(){var L=[],seen={},i;
+  function add(dd,w,lab){var k=key(w).replace(/\b(due|by today|today)\b/g,'').trim();if(!w||seen[k])return;seen[k]=1;L.push({dd:dd,w:w.replace(/\s+due$/i,''),lab:lab})}
+  if(week&&week.deadlines&&week.deadlines.length){for(i=0;i<week.deadlines.length;i++){var x=week.deadlines[i];add(isoDays(x.d),x.w,isoLabel(x.d))}}
+  else{if(data)for(i=0;i<data.due.length;i++){var u=data.due[i];add(daysUntil(u.d),u.w,u.d)}
+    if(week&&week.days)for(i=0;i<week.days.length;i++){var d=week.days[i];for(var j=0;j<d.items.length;j++)if(d.items[j].k=='due')add(isoDays(d.date),d.items[j].w,isoLabel(d.date))}}
+  L.sort(function(a,b){return (a.dd===null?99:a.dd)-(b.dd===null?99:b.dd)});
+  var h='';for(i=0;i<L.length;i++){var u=L[i],dd=u.dd;if(dd!==null&&dd>28)continue;var inn=dd===null?'':dd<0?'overdue':dd===0?'today':dd===1?'tomorrow':'in '+dd+' days';
+    h+='<li class="tap '+(dd!==null&&dd<=7?'soon':'')+(dd!==null&&dd<0?' over':'')+'" data-k="'+esc(key(u.w))+'"><span class="d">'+esc(u.lab)+'<em>'+inn+'</em></span><span class="w">'+esc(u.w)+'</span></li>'}
+  $('due').innerHTML=h||'<div class="empty">No deadlines in the next 4 weeks</div>'}
 function daysUntil(label){
   var m=/(\w{3})\s+(\d{1,2})/.exec(label);if(!m)return null;var now=new Date();var dn=+m[2];
   var t=new Date(now.getFullYear(),now.getMonth(),dn);if(t<new Date(now.getFullYear(),now.getMonth(),now.getDate()))t=new Date(now.getFullYear(),now.getMonth()+1,dn);
@@ -242,9 +261,7 @@ function render(){
   $('tom').innerHTML='<h2><span>Coming up</span></h2>'+tomh;
   h='';for(i=0;i<data.donow.length;i++)h+='<li class="tap" data-k="'+esc(key(data.donow[i]))+'" data-n="'+(i+1)+'">'+esc(data.donow[i])+'</li>';$('donow').innerHTML=h;
   $('rn').textContent=data.rn||data.reply.length;h='';for(i=0;i<data.reply.length;i++)if(data.reply[i])h+='<span class="tap" data-k="'+esc(key(data.reply[i]))+'">'+esc(data.reply[i])+'</span>';$('reply').innerHTML=h;
-  h='';for(i=0;i<data.due.length;i++){var u=data.due[i];var dd=daysUntil(u.d);var inn=dd===null?'':dd===0?'today':dd===1?'tomorrow':'in '+dd+' days';
-    h+='<li class="tap '+(u.soon?'soon':'')+'" data-k="'+esc(key(u.w))+'"><span class="d">'+esc(u.d)+'</span><span class="w">'+esc(u.w)+'</span><span class="in">'+inn+'</span></li>'}
-  $('due').innerHTML=h;
+  renderDeadlines();
   renderWeek();
   $('upd').textContent=data.upd?data.upd+' by the morning brief':'';bindTicks();
 }
