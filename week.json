@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:35",
+ "updated": "2026-12-02T09:28",
  "days": [
   {
    "date": "2026-12-03",
@@ -127,7 +127,13 @@
   {
    "date": "2026-12-06",
    "label": "Sun 6",
-   "items": []
+   "items": [
+    {
+     "t": "07:00",
+     "w": "Photobook",
+     "k": "home"
+    }
+   ]
   },
   {
    "date": "2026-12-07",
@@ -245,7 +251,7 @@
  ],
  "lists": {
   "work": [
-   "Read Chloe's thesis",
+   "Read thesis (defence)",
    "Finalise EMBO",
    "Find a USB key (Thu 3)",
    "Write to Wolf and Mahima",
